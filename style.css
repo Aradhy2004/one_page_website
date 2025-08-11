@@ -1,0 +1,60 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; background: #f9f9f9; color: #333; }
+
+.navbar {
+    position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.95); box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 0.8rem 1.2rem; z-index: 1000;
+}
+.logo { font-size: 1.5rem; font-weight: 600; }
+.menu-icon { font-size: 1.8rem; cursor: pointer; display: block; }
+#menu-toggle { display: none; }
+
+.nav-links {
+    list-style: none; display: none; flex-direction: column; width: 100%; background: white;
+    position: absolute; top: 60px; left: 0; padding: 1rem 0; text-align: center;
+    transition: all 0.3s ease;
+}
+.nav-links li { margin: 0.8rem 0; }
+.nav-links a { color: #333; text-decoration: none; font-weight: 500; transition: color 0.3s ease; }
+.nav-links a:hover { color: #ff5722; }
+
+#menu-toggle:checked + .menu-icon + .nav-links { display: flex; animation: slideDown 0.3s ease forwards; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+.section {
+    padding: 4rem 1.2rem; text-align: center;
+}
+.section:nth-child(even) { background: #fff; }
+
+.hero {
+    background: linear-gradient(to right, #ff5722, #ff8a50);
+    color: white; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.btn {
+    background: white; color: #ff5722; padding: 0.6rem 1.2rem; border-radius: 4px; text-decoration: none;
+    font-weight: bold; transition: background 0.3s;
+}
+.btn:hover { background: #f1f1f1; }
+
+.img-responsive { max-width: 100%; height: auto; margin-top: 1rem; }
+
+.services-grid, .portfolio-grid {
+    display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center;
+}
+.service-card {
+    background: #fff; padding: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 8px;
+    flex: 1 1 250px; max-width: 300px;
+}
+.portfolio-grid img {
+    width: 300px; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+footer { text-align: center; padding: 1rem; background: #333; color: white; }
+
+@media (min-width: 768px) {
+    .menu-icon { display: none; }
+    .nav-links { display: flex; position: static; flex-direction: row; background: none; width: auto; padding: 0; }
+    .nav-links li { margin: 0 1rem; }
+}
